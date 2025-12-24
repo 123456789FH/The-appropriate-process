@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تحديد العملية المناسبة (الجمع أو الطرح) - الصف الثالث</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap');
+    *{font-family:"Tajawal",system-ui,sans-serif}
+    .card{box-shadow:0 18px 60px rgba(15,23,42,.12)}
+    .btn{border-radius:18px;font-weight:800;padding:14px 18px}
+    .pill{border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+    .digit-input{
+      width:5rem;height:4.25rem;text-align:center;font-size:2rem;font-weight:800;
+      border-width:4px;border-radius:1.25rem;outline:none;background:#fff
+    }
+    .digit-input:focus{box-shadow:0 0 0 6px rgba(236,72,153,.25)}
+    .shake{animation:shake .35s ease-in-out}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+    .pop{animation:pop .35s ease-in-out}
+    @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+    @media(max-width:640px){.digit-input{width:4.25rem;height:3.75rem;font-size:1.75rem}}
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-amber-50 via-white to-pink-50">
+  <div class="max-w-5xl mx-auto px-4 py-6">
+    <!-- Header -->
+    <div class="bg-white/90 backdrop-blur rounded-3xl card p-6 border border-amber-100">
+      <div class="text-center">
+        <div class="text-2xl md:text-3xl font-extrabold text-slate-800">تَحْدِيدُ العَمَلِيَّةِ المُنَاسِبَةِ</div>
+        <div class="mt-2 inline-block rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <div class="font-extrabold text-emerald-800">فِكْرَةُ الدَّرْسِ</div>
+          <div class="text-slate-700 font-bold mt-1">أُحَدِّدُ العَمَلِيَّةَ المُنَاسِبَةَ (الجَمْعُ أو الطَّرْحُ) لِحَلِّ المَسْأَلَةِ.</div>
+        </div>
+        <div class="mt-2 text-slate-600">اقرئي المسألة اللفظية، ثم اختاري العملية المناسبة، ثم اكتبي الناتج.</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="mt-6 flex flex-wrap gap-2 justify-center">
+        <button id="tab-learn" class="btn bg-pink-600 text-white">تعلم</button>
+        <button id="tab-examples" class="btn bg-white text-slate-700 border-2 border-pink-200">أمثلة محلولة</button>
+        <button id="tab-practice" class="btn bg-white text-slate-700 border-2 border-pink-200">تدرب</button>
+      </div>
+    </div>
+
+    <!-- Sections -->
+    <div class="mt-6">
+      <!-- Learn -->
+      <section id="section-learn" class="bg-white rounded-3xl card p-6 border border-amber-100">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 bg-pink-50 border border-pink-100">
+            <div class="font-extrabold text-lg text-slate-800 mb-2">متى أختار الجمع؟</div>
+            <div class="text-slate-700 leading-7">
+              أختار <b class="text-pink-700">الجمع</b> عندما:
+              <ul class="list-disc pr-6 mt-2">
+                <li>أجمع كميتين لأعرف <b>المجموع</b>.</li>
+                <li>يزيد العدد أو تضاف أشياء: <b>زاد، انضم، أضيف، حصل على</b>.</li>
+              </ul>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="pill bg-white border border-pink-200 text-slate-700">المجموع</span>
+                <span class="pill bg-white border border-pink-200 text-slate-700">إجمالي</span>
+                <span class="pill bg-white border border-pink-200 text-slate-700">في المجموع</span>
+                <span class="pill bg-white border border-pink-200 text-slate-700">زاد</span>
+                <span class="pill bg-white border border-pink-200 text-slate-700">أضيف</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-purple-50 border border-purple-100">
+            <div class="font-extrabold text-lg text-slate-800 mb-2">متى أختار الطرح؟</div>
+            <div class="text-slate-700 leading-7">
+              أختار <b class="text-purple-700">الطرح</b> عندما:
+              <ul class="list-disc pr-6 mt-2">
+                <li>أعرف <b>المتبقي</b> بعد الأخذ أو النقصان.</li>
+                <li>أقارن بين عددين لأعرف <b>الفرق</b>: كم يزيد؟ كم أقل؟</li>
+              </ul>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span class="pill bg-white border border-purple-200 text-slate-700">المتبقي</span>
+                <span class="pill bg-white border border-purple-200 text-slate-700">تبقى</span>
+                <span class="pill bg-white border border-purple-200 text-slate-700">أقل</span>
+                <span class="pill bg-white border border-purple-200 text-slate-700">الفرق</span>
+                <span class="pill bg-white border border-purple-200 text-slate-700">نقص</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl p-5 bg-slate-50 border border-slate-200">
+          <div class="font-extrabold text-slate-800 mb-2">خطوات الحل (٣ خطوات) ✅</div>
+          <ol class="list-decimal pr-6 text-slate-700 leading-7">
+            <li><b>أقرأ</b> المسألة وأحدد الأعداد المهمة.</li>
+            <li><b>أختار</b> العملية: جمع أو طرح (حسب الكلمات المفتاحية).</li>
+            <li><b>أحسب</b> الناتج وأتأكد أنه مناسب للمسألة.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Examples -->
+      <section id="section-examples" class="hidden bg-white rounded-3xl card p-6 border border-amber-100">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+          <div class="font-extrabold text-xl text-slate-800">أمثلة محلولة</div>
+          <div class="text-sm text-slate-500">اضغطي على المثال لعرض الحل</div>
+        </div>
+        <div id="examplesList" class="grid md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- Practice -->
+      <section id="section-practice" class="hidden bg-white rounded-3xl card p-6 border border-amber-100">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-xl text-slate-800">تدرب: اختر العملية ثم اكتب الناتج</div>
+            <div class="text-slate-600">اختاري: <b>جمع</b> أو <b>طرح</b> ثم اكتبي الناتج في المربعات.</div>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+            <div class="font-bold text-slate-700">النتيجة</div>
+            <div class="text-slate-700">⭐ <span id="score">٠</span> / <span id="total">٠</span></div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-6 items-start">
+          <!-- Problem -->
+          <div class="rounded-3xl border border-pink-100 bg-gradient-to-b from-white to-pink-50 p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div class="font-extrabold text-slate-800">المسألة اللفظية</div>
+              <button id="btnNew" class="btn bg-purple-600 text-white">سؤال جديد</button>
+            </div>
+
+            <div id="problemText" class="rounded-2xl bg-white border border-slate-200 p-4 text-slate-800 leading-8 font-bold"></div>
+
+            <div class="mt-4 flex flex-wrap gap-3 justify-center">
+              <button id="btnAdd" class="btn bg-emerald-600 text-white w-44">الجمع +</button>
+              <button id="btnSub" class="btn bg-indigo-600 text-white w-44">الطرح −</button>
+            </div>
+
+            <div class="mt-5 rounded-2xl bg-white border border-slate-200 p-4">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="font-extrabold text-slate-800">اكتبي الناتج</div>
+                <div class="text-sm text-slate-500">اكتبي ٠ إذا لم توجد مئات</div>
+              </div>
+
+              <div class="mt-3 flex items-center justify-center gap-4" dir="ltr">
+                <div class="text-center">
+                  <div class="text-sm font-bold text-gray-500 mb-1">مئات</div>
+                  <input id="ans-h" class="digit-input border-pink-500 text-slate-800" inputmode="numeric" maxlength="1" />
+                </div>
+                <div class="text-center">
+                  <div class="text-sm font-bold text-gray-500 mb-1">عشرات</div>
+                  <input id="ans-t" class="digit-input border-pink-500 text-slate-800" inputmode="numeric" maxlength="1" />
+                </div>
+                <div class="text-center">
+                  <div class="text-sm font-bold text-gray-500 mb-1">آحاد</div>
+                  <input id="ans-o" class="digit-input border-pink-500 text-slate-800" inputmode="numeric" maxlength="1" />
+                </div>
+              </div>
+
+              <div class="mt-4 flex gap-3 justify-center">
+                <button id="btnCheck" class="btn bg-emerald-600 text-white w-44">تحقق ✅</button>
+                <button id="btnHint" class="btn bg-white border-2 border-purple-200 text-slate-700 w-44">تلميح 💡</button>
+              </div>
+
+              <div class="mt-3 flex justify-center">
+                <button id="btnShowSolution" class="btn bg-white border-2 border-slate-200 text-slate-700 w-72">أظهر الحل خطوة بخطوة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Feedback -->
+          <div class="rounded-3xl border border-slate-200 bg-white p-5">
+            <div class="font-extrabold text-slate-800 mb-2">التغذية الراجعة</div>
+            <div id="feedback" class="text-slate-700 leading-7">
+              اختاري العملية (جمع/طرح) ثم اكتبي الناتج في المربعات واضغطي <b>تحقق</b>.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-slate-600">
+      <div class="bg-white/80 inline-block px-4 py-3 rounded-2xl border border-slate-200">
+        <span class="font-bold">أ/ فاطمة هزازي</span> • ملتقى معلمي ومعلمات الرياضيات • الملتقى التفاعلي
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Arabic helpers ----------
+    const arDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+    const toArabic = (n) => {
+      if (!Number.isFinite(n)) return '';
+      return String(Math.trunc(n)).split('').map(ch=>{
+        const d = ch.charCodeAt(0)-48;
+        return (d>=0 && d<=9) ? arDigits[d] : ch;
+      }).join('');
+    };
+    const norm = (str) => {
+      if (str == null) return "";
+      const map = {'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+      return String(str).trim().split('').map(ch => map[ch] ?? ch).join('');
+    };
+    const randInt = (min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+
+    // ---------- Tabs ----------
+    const tabs = [
+      {btn:'tab-learn', sec:'section-learn'},
+      {btn:'tab-examples', sec:'section-examples'},
+      {btn:'tab-practice', sec:'section-practice'}
+    ];
+    function setTab(activeBtnId){
+      tabs.forEach(t=>{
+        const b=document.getElementById(t.btn);
+        const s=document.getElementById(t.sec);
+        const active = t.btn===activeBtnId;
+        s.classList.toggle('hidden', !active);
+        b.className = active ? 'btn bg-pink-600 text-white' : 'btn bg-white text-slate-700 border-2 border-pink-200';
+      });
+    }
+    document.getElementById('tab-learn').onclick=()=>setTab('tab-learn');
+    document.getElementById('tab-examples').onclick=()=>setTab('tab-examples');
+    document.getElementById('tab-practice').onclick=()=>setTab('tab-practice');
+
+    // ---------- Question bank (word problems) ----------
+    // Each: text (with placeholders), numbers, op ('add'/'sub'), keywords, explanation
+    const bank = [
+      {
+        op:'add',
+        make:()=> {
+          const a = randInt(120, 480), b = randInt(110, 420);
+          return {
+            a,b,
+            text:`كان لدى سارة ${toArabic(a)} ملصقًا، ثم أُضيف إليها ${toArabic(b)} ملصقًا. كم ملصقًا لديها الآن؟`,
+            keywords:['أُضيف','الآن','كم لديها'],
+            equation:`${toArabic(a)} + ${toArabic(b)} = ${toArabic(a+b)}`,
+            why:`لأن هناك <b>زيادة</b> (أُضيف) ونريد <b>المجموع</b>.`
+          };
+        }
+      },
+      {
+        op:'add',
+        make:()=> {
+          const a = randInt(140, 520), b = randInt(90, 350);
+          return {
+            a,b,
+            text:`اشترت مدرسة ${toArabic(a)} كتابًا للصفوف، ثم اشترت ${toArabic(b)} كتابًا أخرى. ما عدد الكتب في المجموع؟`,
+            keywords:['ثم','أخرى','في المجموع'],
+            equation:`${toArabic(a)} + ${toArabic(b)} = ${toArabic(a+b)}`,
+            why:`لأننا نجمع كميتين لمعرفة <b>الإجمالي</b>.`
+          };
+        }
+      },
+      {
+        op:'sub',
+        make:()=> {
+          const a = randInt(300, 900), b = randInt(120, 520);
+          const top = Math.max(a,b), take = Math.min(a,b);
+          return {
+            a:top, b:take,
+            text:`في المكتبة ${toArabic(top)} قصة، استعار الطلاب ${toArabic(take)} قصة. كم قصة بقيت في المكتبة؟`,
+            keywords:['استعار','بقيت','كم بقي'],
+            equation:`${toArabic(top)} − ${toArabic(take)} = ${toArabic(top-take)}`,
+            why:`لأن هناك <b>أخذ/نقص</b> ونريد <b>المتبقي</b>.`
+          };
+        }
+      },
+      {
+        op:'sub',
+        make:()=> {
+          const a = randInt(260, 980), b = randInt(110, 740);
+          let big = Math.max(a,b), small = Math.min(a,b);
+          return {
+            a:big, b:small,
+            text:`في الحديقة ${toArabic(big)} شجرة، وفي حديقة أخرى ${toArabic(small)} شجرة. كم شجرة تزيد الحديقة الأولى عن الثانية؟`,
+            keywords:['تزيد','كم أكثر','الفرق'],
+            equation:`${toArabic(big)} − ${toArabic(small)} = ${toArabic(big-small)}`,
+            why:`لأن السؤال يسأل عن <b>الفرق/كم تزيد</b> وهذا يعني <b>طرح</b>.`
+          };
+        }
+      },
+      {
+        op:'add',
+        make:()=> {
+          const a = randInt(50, 220), b = randInt(50, 220);
+          return {
+            a,b,
+            text:`مع نورة ${toArabic(a)} ريالًا، ومع أختها ${toArabic(b)} ريالًا. كم ريالًا معهما معًا؟`,
+            keywords:['معًا','كم معهما'],
+            equation:`${toArabic(a)} + ${toArabic(b)} = ${toArabic(a+b)}`,
+            why:`لأننا نريد <b>المجموع</b> لمالين معًا.`
+          };
+        }
+      },
+      {
+        op:'sub',
+        make:()=> {
+          const total = randInt(200, 900);
+          const used = randInt(80, Math.min(700, total-10));
+          return {
+            a:total, b:used,
+            text:`كان لدى أحمد ${toArabic(total)} نقطة، خسر ${toArabic(used)} نقطة. كم نقطة بقيت معه؟`,
+            keywords:['خسر','بقيت'],
+            equation:`${toArabic(total)} − ${toArabic(used)} = ${toArabic(total-used)}`,
+            why:`لأن هناك <b>خسارة/نقص</b> ونريد <b>المتبقي</b>.`
+          };
+        }
+      },
+    ];
+
+    // Examples section
+    const examples = [
+      { title:'مثال (جمع)', build:()=> {
+          const ex = bank.find(x=>x.op==='add').make();
+          return {
+            title:'مثال (جمع):',
+            text: ex.text,
+            solution: `<div><b>العملية:</b> الجمع (+)</div><div><b>السبب:</b> ${ex.why}</div><div class="mt-2"><b>الحل:</b> ${ex.equation}</div>`
+          };
+        }
+      },
+      { title:'مثال (طرح)', build:()=> {
+          const ex = bank.find(x=>x.op==='sub').make();
+          return {
+            title:'مثال (طرح):',
+            text: ex.text,
+            solution: `<div><b>العملية:</b> الطرح (−)</div><div><b>السبب:</b> ${ex.why}</div><div class="mt-2"><b>الحل:</b> ${ex.equation}</div>`
+          };
+        }
+      }
+    ];
+
+    function renderExamples(){
+      const container = document.getElementById('examplesList');
+      container.innerHTML = '';
+      examples.forEach((e, idx)=>{
+        const data = e.build();
+        const el = document.createElement('div');
+        el.className = 'rounded-3xl border border-slate-200 bg-slate-50 p-5 cursor-pointer hover:shadow-lg transition';
+        el.innerHTML = `
+          <div class="font-extrabold text-slate-800 mb-2">${data.title}</div>
+          <div class="text-slate-700 leading-7">${data.text}</div>
+          <div id="ex-sol-${idx}" class="hidden mt-4 rounded-2xl bg-white border border-slate-200 p-4 text-slate-700 leading-7"></div>
+          <div class="mt-3 text-sm text-pink-600 font-bold">اضغطي لعرض/إخفاء الحل</div>
+        `;
+        el.onclick = ()=>{
+          const box = document.getElementById(`ex-sol-${idx}`);
+          const open = !box.classList.contains('hidden');
+          if (open){ box.classList.add('hidden'); box.innerHTML = ''; }
+          else { box.classList.remove('hidden'); box.innerHTML = data.solution; }
+        };
+        container.appendChild(el);
+      });
+    }
+    renderExamples();
+
+    // ---------- Practice logic ----------
+    let state = { q:null, chosenOp:null, score:0, total:0 };
+
+    const scoreEl = document.getElementById('score');
+    const totalEl = document.getElementById('total');
+    const feedbackEl = document.getElementById('feedback');
+    const problemEl = document.getElementById('problemText');
+
+    function animateFeedback(kind){
+      feedbackEl.classList.remove('shake','pop');
+      void feedbackEl.offsetWidth;
+      feedbackEl.classList.add(kind==='good' ? 'pop' : 'shake');
+    }
+
+    function setFeedback(html, kind){
+      feedbackEl.innerHTML = html;
+      animateFeedback(kind);
+    }
+
+    function clearAnswer(){
+      ['ans-h','ans-t','ans-o'].forEach(id=>document.getElementById(id).value='');
+    }
+
+    function attachAnswerBoxes(){
+      const ids = ['ans-h','ans-t','ans-o'];
+      ids.forEach((id, idx)=>{
+        const el = document.getElementById(id);
+        el.addEventListener('input', ()=>{
+          const raw = norm(el.value).replace(/\D/g,'');
+          if (raw.length>=2){
+            const last3 = raw.slice(-3).padStart(3,'0');
+            document.getElementById('ans-h').value = last3[0];
+            document.getElementById('ans-t').value = last3[1];
+            document.getElementById('ans-o').value = last3[2];
+            document.getElementById('ans-o').focus();
+            return;
+          }
+          el.value = raw.slice(-1);
+          if (el.value && idx < ids.length-1) document.getElementById(ids[idx+1]).focus();
+        });
+        el.addEventListener('keydown', (e)=>{
+          if (e.key==='Backspace' && !el.value && idx>0) document.getElementById(ids[idx-1]).focus();
+          if (e.key==='Enter') check();
+        });
+      });
+    }
+    attachAnswerBoxes();
+
+    function readAnswer(){
+      const h = norm(document.getElementById('ans-h').value).replace(/\D/g,'').slice(-1);
+      const t = norm(document.getElementById('ans-t').value).replace(/\D/g,'').slice(-1);
+      const o = norm(document.getElementById('ans-o').value).replace(/\D/g,'').slice(-1);
+      if (h===''||t===''||o==='') return {ok:false, value:null};
+      return {ok:true, value: parseInt(`${h}${t}${o}`,10)};
+    }
+
+    function pickOp(op){
+      state.chosenOp = op;
+      const addBtn = document.getElementById('btnAdd');
+      const subBtn = document.getElementById('btnSub');
+      if (op==='add'){
+        addBtn.className = 'btn bg-emerald-600 text-white w-44 ring-4 ring-emerald-200';
+        subBtn.className = 'btn bg-indigo-600 text-white w-44 opacity-70';
+      } else {
+        subBtn.className = 'btn bg-indigo-600 text-white w-44 ring-4 ring-indigo-200';
+        addBtn.className = 'btn bg-emerald-600 text-white w-44 opacity-70';
+      }
+      setFeedback(`تم اختيار <b>${op==='add'?'الجمع (+)':'الطرح (−)'}</b>. الآن اكتبي الناتج ثم اضغطي <b>تحقق</b>.`, 'good');
+    }
+
+    function newQuestion(){
+      const item = bank[randInt(0, bank.length-1)];
+      const q = item.make();
+      state.q = { ...q, op:item.op };
+      state.chosenOp = null;
+
+      // reset op buttons
+      document.getElementById('btnAdd').className = 'btn bg-emerald-600 text-white w-44';
+      document.getElementById('btnSub').className = 'btn bg-indigo-600 text-white w-44';
+      problemEl.textContent = q.text;
+      clearAnswer();
+      setFeedback('اختاري العملية المناسبة ثم اكتبي الناتج في المربعات.', 'good');
+      document.getElementById('ans-h').focus();
+    }
+
+    function hint(){
+      const q = state.q;
+      setFeedback(`
+        <div class="font-extrabold text-slate-800">تلميح 💡</div>
+        <div class="mt-1">ابحثي عن الكلمات: <b>${q.keywords.join('، ')}</b></div>
+        <div class="mt-2">${q.op==='add'?'إذا كان هناك زيادة/مجموع → جمع.':'إذا كان هناك متبقي/فرق/نقص → طرح.'}</div>
+      `,'good');
+    }
+
+    function solution(){
+      const q = state.q;
+      setFeedback(`
+        <div class="font-extrabold text-slate-800">الحل خطوة بخطوة ✅</div>
+        <div class="mt-2"><b>العملية:</b> ${q.op==='add'?'الجمع (+)':'الطرح (−)'}</div>
+        <div><b>السبب:</b> ${q.why}</div>
+        <div class="mt-2"><b>الحل:</b> ${q.equation}</div>
+      `,'good');
+    }
+
+    function check(){
+      const q = state.q;
+      const ans = readAnswer();
+
+      if (!state.chosenOp){
+        setFeedback('⚠️ اختاري العملية أولًا (الجمع أو الطرح).', 'bad');
+        return;
+      }
+      if (!ans.ok){
+        setFeedback('⚠️ اكتبي الناتج في المربعات (مئات/عشرات/آحاد).', 'bad');
+        return;
+      }
+
+      const correctOp = state.chosenOp === q.op;
+      const correctAns = ans.value === (q.op==='add' ? (q.a+q.b) : (q.a-q.b));
+      const allCorrect = correctOp && correctAns;
+
+      state.total += 1;
+      if (allCorrect) state.score += 1;
+      scoreEl.textContent = toArabic(state.score);
+      totalEl.textContent = toArabic(state.total);
+
+      if (allCorrect){
+        setFeedback(`
+          <div class="font-extrabold text-emerald-700 text-lg">أحسنتِ! إجابة صحيحة 🎉</div>
+          <div class="mt-2"><b>العملية:</b> ${q.op==='add'?'الجمع (+)':'الطرح (−)'}</div>
+          <div><b>الناتج:</b> ${toArabic(ans.value)}</div>
+        `,'good');
+      } else {
+        const right = (q.op==='add' ? (q.a+q.b) : (q.a-q.b));
+        setFeedback(`
+          <div class="font-extrabold text-rose-700 text-lg">حاولي مرة أخرى 💡</div>
+          <div class="mt-2"><b>اختيارك للعملية:</b> ${state.chosenOp==='add'?'الجمع':'الطرح'} ${correctOp?'✅':'❌'}</div>
+          <div><b>إجابتك:</b> ${toArabic(ans.value)} ${correctAns?'✅':'❌'}</div>
+          <div class="mt-3 rounded-2xl bg-amber-50 border border-amber-200 p-4">
+            <div class="font-extrabold text-slate-800 mb-1">التصحيح</div>
+            <div><b>العملية الصحيحة:</b> ${q.op==='add'?'الجمع (+)':'الطرح (−)'}</div>
+            <div><b>السبب:</b> ${q.why}</div>
+            <div class="mt-2"><b>الحل:</b> ${q.equation}</div>
+            <div class="mt-1"><b>الناتج الصحيح:</b> ${toArabic(right)}</div>
+          </div>
+        `,'bad');
+      }
+    }
+
+    // Bind buttons
+    document.getElementById('btnAdd').onclick = ()=>pickOp('add');
+    document.getElementById('btnSub').onclick = ()=>pickOp('sub');
+    document.getElementById('btnHint').onclick = hint;
+    document.getElementById('btnShowSolution').onclick = solution;
+    document.getElementById('btnCheck').onclick = check;
+    document.getElementById('btnNew').onclick = newQuestion;
+
+    // init
+    scoreEl.textContent = toArabic(0);
+    totalEl.textContent = toArabic(0);
+    newQuestion();
+    setTab('tab-learn');
+  </script>
+</body>
+</html>
